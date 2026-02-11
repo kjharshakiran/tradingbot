@@ -1,0 +1,21 @@
+symbol = "LITE"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 1000.0
+commission = 0.01
+
+[strategy_params]
+fast_period = 30
+slow_period = 50
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.20
+max_consecutive_losses = 5
+risk_per_trade_pct = 0.10

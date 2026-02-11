@@ -1,0 +1,29 @@
+# KO — Bollinger Band Mean Reversion
+# Coca-Cola is a defensive consumer staple that trades in well-defined
+# ranges. When it gets pushed to extremes (earnings, macro events), it
+# snaps back reliably. BB + RSI double-confirmation filters false signals.
+
+symbol = "KO"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+bb_period = 20        # standard 20-day Bollinger Band
+bb_devfactor = 2.0    # 2 standard deviations (95% containment)
+rsi_period = 14       # standard RSI lookback
+rsi_oversold = 30     # classic oversold threshold
+rsi_overbought = 70   # classic overbought threshold
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.15
+max_consecutive_losses = 4
+risk_per_trade_pct = 0.10

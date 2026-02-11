@@ -1,0 +1,27 @@
+# AAPL — MACD Momentum
+# Apple is the most liquid stock on earth. MACD 12/26/9 (the universal
+# standard) works cleanly on highly liquid names where price discovery
+# is efficient and momentum signals are reliable.
+
+symbol = "AAPL"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+macd_fast = 12        # 12-period fast EMA (industry standard)
+macd_slow = 26        # 26-period slow EMA (industry standard)
+macd_signal = 9       # 9-period signal smoothing (industry standard)
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.20
+max_consecutive_losses = 5
+risk_per_trade_pct = 0.10

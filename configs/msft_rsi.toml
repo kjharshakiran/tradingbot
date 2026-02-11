@@ -1,0 +1,30 @@
+# MSFT — RSI Mean Reversion with ATR Trailing Stop
+# Microsoft has clean pullback-and-recover patterns within its uptrend.
+# RSI catches the dips; the ATR trailing stop adapts to volatility and
+# protects profits dynamically. Tighter RSI bands (35/65) generate more
+# signals than the classic 30/70 to exploit MSFT's shallow pullbacks.
+
+symbol = "MSFT"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+rsi_period = 14       # standard RSI lookback
+rsi_oversold = 35     # tighter than 30 — catches shallower dips
+rsi_overbought = 65   # tighter than 70 — takes profits earlier
+atr_period = 14       # standard ATR lookback
+atr_multiplier = 2.5  # stop = highest_since_entry - 2.5 * ATR
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.15
+max_consecutive_losses = 5
+risk_per_trade_pct = 0.10

@@ -1,0 +1,29 @@
+# QQQ — SVMKR (UT Bot + Hull MA)
+# Port of the SVMKR_UT_HMA_ORB Pine Script indicator.
+# The UT Bot's adaptive ATR trailing stop combined with HMA trend filter
+# excels on trending instruments. QQQ's strong tech-driven trends provide
+# clean signals for this momentum-following system.
+
+symbol = "QQQ"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+ut_key = 2             # UT Bot sensitivity (higher = wider trailing stop)
+ut_atr_period = 1      # ATR period (1 = single-bar True Range)
+hma_period = 31        # Hull Moving Average period
+use_hma_filter = true  # Only enter when HMA is rising
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.20
+max_consecutive_losses = 5
+risk_per_trade_pct = 0.10

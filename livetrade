@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Run live trading via Interactive Brokers.
+
+Usage:
+    ./livetrade <strategy> [config]
+    ./livetrade sma_crossover_risk aapl_daily
+    ./livetrade --list
+
+DO NOT USE until you have paper traded for at least 2 weeks.
+"""
+
+import argparse
+import sys
+
+import strategies
+from config.loader import load
+from engine.live import run
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run LIVE trading via IB")
+    parser.add_argument("strategy", nargs="?", help="Strategy name (e.g. sma_crossover_risk)")
+    parser.add_argument("config", nargs="?", default="default", help="Config profile name (default: default)")
+    parser.add_argument("--list", action="store_true", help="List available strategies")
+    args = parser.parse_args()
+
+    if args.list:
+        print("Available strategies:")
+        for name in sorted(strategies.REGISTRY):
+            print(f"  {name}")
+        sys.exit(0)
+
+    if not args.strategy:
+        parser.print_help()
+        sys.exit(1)
+
+    try:
+        strategy_class = strategies.get(args.strategy)
+    except ValueError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        config = load(args.config)
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    run(config, strategy_class, strategy_name=args.strategy)
+
+
+if __name__ == "__main__":
+    main()

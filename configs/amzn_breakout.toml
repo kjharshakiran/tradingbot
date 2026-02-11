@@ -1,0 +1,26 @@
+# AMZN — Donchian Channel Breakout (Turtle Trading)
+# Amazon alternates between consolidation and explosive breakouts.
+# The 20/10 Donchian setup (original Turtle parameters) catches the
+# breakouts while the tighter exit channel protects gains quickly.
+
+symbol = "AMZN"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+entry_period = 20     # buy on 20-day high breakout (original Turtle)
+exit_period = 10      # sell on 10-day low breakdown (tighter exit)
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.25
+max_consecutive_losses = 6
+risk_per_trade_pct = 0.10

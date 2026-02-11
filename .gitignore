@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/cache/
+data/candles.db
+logs/
+*.egg-info/
+dist/
+build/
+.DS_Store
+strat_charts_*.html
+reports/dashboard.html

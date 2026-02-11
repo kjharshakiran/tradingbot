@@ -1,0 +1,27 @@
+# QQQ — Woodies CCI (Pivot Points + LSMA Crossover)
+# Port of the Enhanced Woodies CCI with Pivot Points Pine Script.
+# Uses daily pivot points (PP, R2) and LSMA (linear regression) to generate
+# trend-following signals. Buy when PP crosses above LSMA; sell when the
+# smoothed R2 crosses below the smoothed LSMA.
+
+symbol = "QQQ"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+lsma_length = 25    # LSMA (Linear Regression) period
+ema_smooth = 3      # EMA smoothing period for sell signal
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.20
+max_consecutive_losses = 5
+risk_per_trade_pct = 0.10

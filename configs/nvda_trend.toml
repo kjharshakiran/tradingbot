@@ -1,0 +1,29 @@
+# NVDA — Triple EMA Trend Following
+# NVIDIA's massive AI-driven uptrend makes it ideal for trend following.
+# The triple EMA alignment captures major directional moves while ADX
+# filters out the sideways chop that destroys most trend systems.
+
+symbol = "NVDA"
+timeframe = "1d"
+start_date = "2020-01-01"
+end_date = "2026-02-05"
+initial_cash = 10000.0
+commission = 0.01
+
+[strategy_params]
+fast_period = 8       # ~2 weeks — catches early momentum
+medium_period = 21    # ~1 month — intermediate trend
+slow_period = 55      # ~1 quarter — major trend direction
+adx_period = 14       # standard ADX lookback
+adx_threshold = 20    # minimum trend strength to enter
+
+[ib]
+host = "127.0.0.1"
+paper_port = 7497
+live_port = 7496
+client_id = 1
+
+[risk]
+max_drawdown_pct = 0.25
+max_consecutive_losses = 5
+risk_per_trade_pct = 0.10
